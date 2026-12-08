@@ -1,0 +1,4 @@
+export const input={keys:new Set(),pressed:new Set(),released:new Set(),mouse:{x:640,y:422,click:false},shootButton:false};
+export function bind(canvas){addEventListener('keydown',e=>{const k=e.key.toLowerCase();if(!input.keys.has(k))input.pressed.add(k);input.keys.add(k);if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault()});addEventListener('keyup',e=>{const k=e.key.toLowerCase();input.keys.delete(k);input.released.add(k)});addEventListener('blur',()=>{input.keys.clear();input.shootButton=false});function point(e){const r=canvas.getBoundingClientRect();input.mouse.x=(e.clientX-r.left)*1280/r.width;input.mouse.y=(e.clientY-r.top)*800/r.height}canvas.addEventListener('pointerdown',e=>{point(e);input.mouse.click=true});canvas.addEventListener('pointermove',point)}
+export const down=(...k)=>k.some(x=>input.keys.has(x));
+export function clearFrame(){input.pressed.clear();input.released.clear();input.mouse.click=false}
